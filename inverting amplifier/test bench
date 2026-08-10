@@ -1,0 +1,47 @@
+`timescale 1ns / 1ps
+
+module integrator_tb;
+
+reg clk;
+reg rst;
+reg signed [7:0] in;
+wire signed [15:0] out;
+
+integrator uut(
+    .clk(clk),
+    .rst(rst),
+    .in(in),
+    .out(out)
+);
+
+// Clock Generation
+always #5 clk = ~clk;
+
+// Test Sequence
+initial
+begin
+    clk = 0;
+    rst = 1;
+    in  = 0;
+
+    #10 rst = 0;
+
+    #10 in = 8'd5;
+    #10 in = 8'd3;
+    #10 in = 8'd2;
+    #10 in = -8'd4;
+    #10 in = 8'd1;
+    #10 in = 8'd0;
+    #20;
+
+    $finish;
+end
+
+// Monitor
+initial
+begin
+    $monitor("Time=%0t Reset=%b Input=%d Output=%d",
+             $time,rst,in,out);
+end
+
+endmodule

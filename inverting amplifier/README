@@ -1,0 +1,73 @@
+# Digital Integrator (Accumulator) using Verilog
+
+## Overview
+
+This project implements a digital integrator using Verilog HDL.
+A digital integrator is realized as an accumulator that adds the
+current input value to the previous output on every positive edge
+of the clock.
+
+Mathematically,
+
+Output(n) = Output(n-1) + Input(n)
+
+## Files
+
+integrator.v
+    Verilog source code for the integrator.
+
+integrator_tb.v
+    Testbench for simulation.
+
+README.md
+    Project documentation.
+
+## Inputs
+
+clk  : Clock signal
+
+rst  : Active-high reset
+
+in   : 8-bit signed input
+
+## Output
+
+out  : 16-bit accumulated output
+
+## Simulation
+
+Example Input Sequence:
+
+0, 5, 3, 2, -4, 1, 0
+
+Expected Output:
+
+0, 5, 8, 10, 6, 7, 7
+
+## Simulation Tools
+
+- ModelSim
+- Xilinx Vivado Simulator
+- Icarus Verilog
+- GTKWave
+
+## Compile
+
+iverilog -o integrator integrator.v integrator_tb.v
+
+Run
+
+vvp integrator
+
+Generate VCD
+
+Add the following lines to the testbench:
+
+initial begin
+    $dumpfile("integrator.vcd");
+    $dumpvars(0, integrator_tb);
+end
+
+View Waveform
+
+gtkwave integrator.vcd
